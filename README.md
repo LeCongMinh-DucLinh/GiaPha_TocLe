@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gia Phả Tộc Lê_Chi 5 - Quế An, Quế Sơn, Quảng Nam</title>
+  <title>Gia Phả Tộc Lê - Chi 5 - Quế Sơn, Quảng Nam</title>
   <style>
     :root {
       --primary: #7c1d1d;
@@ -283,7 +283,7 @@
 <body>
 
 <header>
-  <h1>Gia Phả Tộc Lê_Chi 5</h1>
+  <h1>GIA PHẢ TỘC LÊ_CHI 5</h1>
   <p>Xã Quế An, Huyện Quế Sơn, Tỉnh Quảng Nam (cũ); Xã Quế Sơn, Tp Đà Nẵng (sau 7/2025)</p>
 </header>
 
@@ -304,7 +304,7 @@
 
   <!-- TAB 1: FORM NHẬP LIỆU -->
   <div id="formTab" class="card">
-    <h2 id="formHeading">Phiếu Điền Gia Phả Tộc Lê_Chi 5</h2>
+    <h2 id="formHeading">Phiếu Điền Gia Phả Tộc Lê - Chi 5</h2>
     <input type="hidden" id="editId" value="" />
 
     <div class="grid">
@@ -402,7 +402,7 @@
     <div class="grid" style="margin-top:12px;">
       <div class="full">
         <label for="fbUrl">Firebase Realtime Database URL</label>
-        <input type="text" id="fbUrl" placeholder="Ví dụ: https://giapha-toc-le-default-rtdb.asia-southeast1.firebasedatabase.app" />
+        <input type="text" id="fbUrl" placeholder="Ví dụ: https://giapha-tocle-default-rtdb.asia-southeast1.firebasedatabase.app" />
       </div>
     </div>
     <div class="actions">
@@ -418,10 +418,12 @@
 <div id="toast" class="toast"></div>
 
 <script>
+  // Dán link Firebase Realtime Database của Tộc Lê - Chi 5 vào đây (nếu dùng DB riêng)
   const DEFAULT_FIREBASE_URL = "https://giapha-tocle-default-rtdb.asia-southeast1.firebasedatabase.app/";
+  const DB_NODE = "giapha_toc_le_chi5";
 
-  const STORAGE_KEY = "giapha_tocle_entries_v1";
-  const FB_URL_KEY = "giapha_tocle_fb_url";
+  const STORAGE_KEY = "giapha_toc_le_chi5_entries_v1";
+  const FB_URL_KEY = "giapha_toc_le_chi5_fb_url";
 
   let entries = [];
   let childCounter = 0;
@@ -511,7 +513,7 @@
             </div>
             <div>
               <label>Quê quán chồng</label>
-              <input type="text" class="c-husband-home" value="${escapeHtml(data.husbandHome || "")}" placeholder="Xã, Tỉnh" />
+              <input type="text" class="c-husband-home" value="${escapeHtml(data.husbandHome || "")}" placeholder="Xã, Huyện, Tỉnh" />
             </div>
           </div>
           <div style="margin-top:8px;">
@@ -604,7 +606,7 @@
 
   // --- CHỐNG SPAM & CHỐNG GHI ĐÈ (KHỚP FIREBASE RULES) ---
   const ANTI_SPAM_COOLDOWN_MS = 30000;
-  const LAST_SUBMIT_KEY = "giapha_last_submit_ts";
+  const LAST_SUBMIT_KEY = "giapha_le_chi5_last_submit_ts";
   let captchaAnswer = 0;
 
   function generateCaptcha() {
@@ -685,7 +687,7 @@
 
     if (fbUrl) {
       try {
-        const res = await fetch(`${fbUrl}/giapha_toc_phan/${record.id}.json`, {
+        const res = await fetch(`${fbUrl}/${DB_NODE}/${record.id}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(record)
@@ -722,7 +724,7 @@
 
   function resetForm() {
     document.getElementById("editId").value = "";
-    document.getElementById("formHeading").textContent = "Phiếu Điền Gia Phả Tộc Phan";
+    document.getElementById("formHeading").textContent = "Phiếu Điền Gia Phả Tộc Lê - Chi 5";
     ["generation", "fullName", "birthDate", "deathDate", "burialPlace",
      "spouseName", "spouseBirth", "spouseDeath", "spouseBurial", "spouseHometown"].forEach(id => {
       document.getElementById(id).value = "";
@@ -777,7 +779,7 @@
     const fbUrl = getFirebaseBaseUrl();
     if (fbUrl) {
       try {
-        const res = await fetch(`${fbUrl}/giapha_toc_phan.json`);
+        const res = await fetch(`${fbUrl}/${DB_NODE}.json`);
         if (!res.ok) throw new Error("Không tải được dữ liệu Firebase");
         const data = await res.json();
         entries = data ? Object.values(data) : [];
@@ -885,7 +887,7 @@
     if (entries.length === 0) return alert("Chưa có dữ liệu để xuất.");
     const headers = [
       "Đời thứ", "Họ và tên", "Sinh ngày", "Mất ngày", "Mộ táng",
-      "Vợ chính/Chồng", "Sinh ngày vợ", "Mất ngày vợ", "Mộ táng vợ", "Quê quán vợ", "Sinh hạ (chi tiết)"
+      "Vợ chính/Chồng", "Sinh ngày vợ/chồng", "Mất ngày vợ/chồng", "Mộ táng vợ/chồng", "Quê quán vợ/chồng", "Sinh hạ (chi tiết)"
     ];
     const rows = entries
       .slice()
@@ -909,7 +911,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "GiaPha_TocLe_QueAn.csv";
+    a.download = "GiaPha_TocLe_Chi5.csv";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -919,7 +921,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "GiaPha_TocLe_Backup.json";
+    a.download = "GiaPha_TocLe_Chi5_Backup.json";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -936,7 +938,7 @@
         for (const item of data) {
           if (!item.id) item.id = "gp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
           if (!item.createdAt) item.createdAt = new Date().toISOString();
-          await fetch(`${fbUrl}/giapha_toc_le/${item.id}.json`, {
+          await fetch(`${fbUrl}/${DB_NODE}/${item.id}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(item)
