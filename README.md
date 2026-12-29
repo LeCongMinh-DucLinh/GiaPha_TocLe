@@ -420,8 +420,8 @@
 <script>
   const DEFAULT_FIREBASE_URL = "https://giapha-tocle-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-  const STORAGE_KEY = "giapha_toc_phan_entries_v1";
-  const FB_URL_KEY = "giapha_toc_phan_fb_url";
+  const STORAGE_KEY = "giapha_tocle_entries_v1";
+  const FB_URL_KEY = "giapha_tocle_fb_url";
 
   let entries = [];
   let childCounter = 0;
@@ -909,7 +909,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "GiaPha_TocLe_ChoDang.csv";
+    a.download = "GiaPha_TocLe_QueAn.csv";
     a.click();
     URL.revokeObjectURL(url);
   }
