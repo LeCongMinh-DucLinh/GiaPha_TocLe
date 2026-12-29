@@ -418,7 +418,7 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  const DEFAULT_FIREBASE_URL = "https://giapha-tocle-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const DEFAULT_FIREBASE_URL = "https://giapha-tocle-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
   const STORAGE_KEY = "giapha_tocle_entries_v1";
   const FB_URL_KEY = "giapha_tocle_fb_url";
